@@ -194,7 +194,7 @@ commit carries two tags: the last mainline build of JDK ${VER} (for example,
 clone of openjdk:jdk, run
 
 ```sh
-git merge-base jdk${VER}-ga master
+git merge-base jdk-${VER}-ga master
 ```
 
 Alternately, run
@@ -207,7 +207,7 @@ on both and find the common prefix.
 
 ```sh
 VER=25
-last_common_commit=bb377b26730f3d9da7c76e0d171517e811cef3ce
+last_common_commit=c59e44a7aa2aeff0823830b698d524523b996650
 cd $t/libraries
 git clone -- git@github.com:openjdk/jdk.git jdk-fork-openjdk-commit-${last_common_commit}
 cd jdk-fork-openjdk-commit-${last_common_commit}
