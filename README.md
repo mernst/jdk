@@ -223,10 +223,7 @@ great deal of work (requires using Emacs).
 Replace uses of the old JDK version (such as 21) with the new one (such as 25).
 
 * In this file
-* In CI files.
-  Change `jdk_version` in `.azure/defs.m4` and `.github/workflows/defs.m4`.  That
-  one macro supplies both the "jdk25u" repository name (via `jdku_version`) and
-  the `mdernst/cf-ubuntu-jdk25-plus` boot-JDK container, throughout
+* In CI files:
   `.azure/azure-pipelines.yml.m4` and `.github/workflows/ci.yml.m4`.
 
   Do not change `canary_version` or `latest_version` in those same files, and do
@@ -240,8 +237,8 @@ Replace uses of the old JDK version (such as 21) with the new one (such as 25).
   make -B -C .github/workflows
   ```
 
-Make a fork of jdk25u.  Follow the instructions in "The typetools/jdk25u
-repository" above, except replace
+Make a fork of https://github.com/openjdk/jdk25u in typetools.
+Follow the instructions in "The typetools/jdk25u repository" above, except replace
 `git pull https://github.com/typetools/jdk.git`
 by the JDK you are currently working on.
 

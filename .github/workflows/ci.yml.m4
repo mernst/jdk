@@ -32,7 +32,7 @@ jobs:
     needs:
       - check_generated_ci
     runs-on: ubuntu-latest
-    container: mdernst/cf-ubuntu-jdk21-plus:latest
+    container: mdernst/cf-ubuntu-jdk25-plus:latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -58,12 +58,12 @@ jobs:
         timeout-minutes: 90
         run: make jdk
 
-  build_jdk21u:
+  build_jdk25u:
     if: endsWith(github.repository, '/jdk')
     needs:
       - check_generated_ci
     runs-on: ubuntu-latest
-    container: mdernst/cf-ubuntu-jdk21-plus:latest
+    container: mdernst/cf-ubuntu-jdk25-plus:latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -105,7 +105,7 @@ jobs:
           git config --global core.protectNTFS false
           git config --global --add safe.directory /__w/jdk/jdk
           git config --global merge.conflictstyle diff3
-        # This creates ../jdk21u .
+        # This creates ../jdk25u .
         # Run `git-clone-related` without a limit on depth, because if the depth is
         # too small, the merge will fail.  Don't use "--filter=blob:none" because that
         # leads to "fatal: remote error:  filter 'combine' not supported".
@@ -114,22 +114,22 @@ jobs:
           # shellcheck disable=SC2034  # used by the sourced script
           CI_DEBUG=1
           . /tmp/$USER/plume-scripts/set-ci-org-and-branch
-      - name: clone-related-jdk21u
+      - name: clone-related-jdk25u
         run: |
           set -ex
           echo "pwd = $(pwd)"
-          if test -d ../jdk21u; then
-            echo "../jdk21u should not exist yet"
+          if test -d ../jdk25u; then
+            echo "../jdk25u should not exist yet"
             false
           fi
           df .
-          /tmp/$USER/git-scripts/git-clone-related typetools jdk21u ../jdk21u --single-branch
-          cd ../jdk21u
+          /tmp/$USER/git-scripts/git-clone-related typetools jdk25u ../jdk25u --single-branch
+          cd ../jdk25u
           git diff --exit-code
         # Source `set-ci-org-and-branch` in this repository's checkout, not in
-        # ../jdk21u.  Outside a pull request, the script falls back to the
-        # organization of the current clone's origin, and ../jdk21u's origin is
-        # the related repository (typetools/jdk21u, if this branch does not
+        # ../jdk25u.  Outside a pull request, the script falls back to the
+        # organization of the current clone's origin, and ../jdk25u's origin is
+        # the related repository (typetools/jdk25u, if this branch does not
         # exist in the fork) rather than the repository under test.
       - name: git merge plan
         run: |
@@ -139,7 +139,7 @@ jobs:
           # shellcheck disable=SC2034  # used by the sourced script
           CI_DEBUG=1
           . /tmp/$USER/plume-scripts/set-ci-org-and-branch
-          cd ../jdk21u
+          cd ../jdk25u
           git status
           echo "About to run: git pull --no-edit https://github.com/${CI_ORGANIZATION}/jdk ${CI_BRANCH}"
         shell: bash --noprofile --norc -e {0}
@@ -149,7 +149,7 @@ jobs:
           # shellcheck disable=SC2034  # used by the sourced script
           CI_DEFAULT_ORGANIZATION=typetools
           . /tmp/$USER/plume-scripts/set-ci-org-and-branch
-          cd ../jdk21u
+          cd ../jdk25u
           echo "About to run: git pull --no-edit https://github.com/${CI_ORGANIZATION}/jdk ${CI_BRANCH}"
           if ! git pull --no-edit "https://github.com/${CI_ORGANIZATION}/jdk" "${CI_BRANCH}"; then
             git --version
@@ -161,17 +161,17 @@ jobs:
         shell: bash --noprofile --norc -e {0}
       - name: configure
         run: |
-          cd ../jdk21u
+          cd ../jdk25u
           export JT_HOME=/usr/share/jtreg
           bash ./configure --with-jtreg --disable-warnings-as-errors
       - name: make jdk
         timeout-minutes: 90
-        run: make -C ../jdk21u jdk
+        run: make -C ../jdk25u jdk
 
   canary_jobs:
     needs:
       - build_jdk
-      - build_jdk21u
+      - build_jdk25u
     runs-on: ubuntu-latest
     steps:
       - name: canary_jobs
